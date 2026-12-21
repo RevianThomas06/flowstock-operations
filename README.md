@@ -1,12 +1,20 @@
 # FlowStock Operations Desk
 
+<!-- release -->
+**Separate available and inbound units.** Inspect inventory by warehouse and SKU. A pending receipt can close a projected shortfall while leaving current availability unchanged.
+
+![FlowStock · Separate available and inbound units](docs/workspace.jpg)
+
+**Try it locally**  
+Select Awaiting receipts and choose a warehouse. Compare available stock with inbound units and the projected balance. Complete a receipt and check the ledger.
+
 FlowStock is a local retail operations demo. A warehouse team can buy stock, reserve it for orders, ship it, receive returns and rebalance inventory across sites from one web app. Every stock movement is recorded in SQLite and reconciled against the inventory ledger.
 
 ## Why use it?
 
 A spreadsheet says how many units are present but can hide which are reserved or why balances changed. FlowStock separates **on hand**, **reserved**, and **available**, blocks overselling and makes every change traceable. Use it as a portfolio demonstration of transactional operations and analytics, not as a production ERP.
 
-## Demo walkthrough
+## Earlier demo walkthrough
 
 ![Inventory overview](docs/overview.png)
 

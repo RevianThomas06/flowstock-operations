@@ -146,6 +146,16 @@ def snapshot(path):
     with connect(path) as db:
         db.execute('BEGIN')
         stock=rows(db,'SELECT s.*,p.name,p.minimum,on_hand-reserved AS available FROM stock s JOIN product p USING(sku) ORDER BY site,sku')
+        inbound={(r["site"],r["sku"]): r["units"] for r in rows(db, """
+            SELECT site, sku, SUM(qty - done) AS units FROM line
+            JOIN work ON work.id=line.work_id
+            WHERE kind='purchase' AND status IN ('open','partial')
+            GROUP BY site, sku""")}
+        for row in stock:
+            # Open orders are a projection only. Never promise these units at checkout.
+            row['incoming']=inbound.get((row['site'],row['sku']),0)
+            row['projected']=row['available']+row['incoming']
+            row['gap']=max(0,row['minimum']-row['projected'])
         by_status=rows(db,'SELECT kind,status,COUNT(*) count FROM work GROUP BY kind,status ORDER BY kind,status')
         work=rows(db,'SELECT * FROM work ORDER BY id DESC LIMIT 100')
         for w in work: w['lines']=getlines(db,w['id'])

@@ -77,3 +77,16 @@ class Workflows(unittest.TestCase):
         for n in (0,-1,1.1,True,'2'):
             with self.assertRaises(BusinessError): self.do('order',party='buyer',lines=[self.item(n)])
 if __name__=='__main__':unittest.main()
+
+
+class ProjectedStock(unittest.TestCase):
+    def test_receipts_not_double_counted(self):
+        with TemporaryDirectory() as tmp:
+            db=Path(tmp)/"flow.db"
+            setup(db)
+            s=snapshot(db)
+            row=next(r for r in s["stock"] if r["sku"]=="CAB-01" and r["site"]=="South")
+            self.assertEqual((row["available"],row["incoming"],row["projected"]),(12,16,28))
+            self.assertEqual(sum(r["incoming"] for r in s["stock"]),s["kpis"]["inbound"])
+            for r in s["stock"]:
+                self.assertEqual(r["projected"],r["on_hand"]-r["reserved"]+r["incoming"])
