@@ -1,9 +1,18 @@
-# FlowStock Operations Desk
+# <picture><source media="(prefers-color-scheme: dark)" srcset="docs/logo-on-dark.svg"><img src="docs/logo-on-light.svg" alt="" width="34" height="34" align="absmiddle"></picture> FlowStock Operations Desk
 
 <!-- release -->
 **Separate available and inbound units.** Inspect inventory by warehouse and SKU. A pending receipt can close a projected shortfall while leaving current availability unchanged.
 
-![FlowStock · Separate available and inbound units](docs/workspace.jpg)
+[Read the full case study](docs/case-study.md) · [Available stock](docs/workspace.jpg) · [Purchasing](docs/purchasing.jpg) · [Ledger & audit](docs/ledger-audit.jpg)
+
+[![Available stock](docs/workspace.jpg)](docs/workspace.jpg)
+
+The dashboard separates on-hand, reserved and inbound units. The Awaiting receipts filter narrows the table to items with deliveries still due.
+
+| Purchasing | Ledger & audit |
+| --- | --- |
+| [![Purchasing](docs/purchasing.jpg)](docs/purchasing.jpg) | [![Ledger & audit](docs/ledger-audit.jpg)](docs/ledger-audit.jpg) |
+| A purchase order records expected supply. A partial receipt updates stock and leaves the balance open for a later delivery. | The reconciliation view compares the stock position with recorded inventory movements and shows the events behind a discrepancy. |
 
 **Try it locally**  
 Select Awaiting receipts and choose a warehouse. Compare available stock with inbound units and the projected balance. Complete a receipt and check the ledger.
@@ -13,20 +22,6 @@ FlowStock is a local retail operations demo. A warehouse team can buy stock, res
 ## Why use it?
 
 A spreadsheet says how many units are present but can hide which are reserved or why balances changed. FlowStock separates **on hand**, **reserved**, and **available**, blocks overselling and makes every change traceable. Use it as a portfolio demonstration of transactional operations and analytics, not as a production ERP.
-
-## Earlier demo walkthrough
-
-![Inventory overview](docs/overview.png)
-
-The overview separates physical stock, reservations and inbound units. Filter by warehouse to find where stock is actually available.
-
-![Purchase and order workflow](docs/workflow.png)
-
-The work queue shows partially received purchases, reserved orders, and orders with returns. A receipt or return changes only the affected quantities.
-
-![Inventory ledger and reconciliation](docs/ledger.png)
-
-The ledger explains why inventory changed. Reconciliation compares the ledger totals with the current stock and reservations. These are rendered previews using the project's synthetic outputs.
 
 ## Business use case
 
@@ -88,3 +83,20 @@ The test suite exercises partial and final receipts, overreceipt rejection, roll
 ## Scope and future work
 
 Synthetic inventory only. The demo is bound to localhost and has no login, tax, payment gateway or production integrations. The history screen shows recent entries rather than paginating all data. Next steps: role-based access, time-based fulfillment analytics, barcode intake, exception assignments, reorder suggestions, and Postgres for a multi-user deployment.
+
+<details>
+<summary>Archive · Previous interface and walkthrough</summary>
+
+![Inventory overview](docs/overview.png)
+
+The overview separates physical stock, reservations and inbound units. Filter by warehouse to find where stock is actually available.
+
+![Purchase and order workflow](docs/workflow.png)
+
+The work queue shows partially received purchases, reserved orders, and orders with returns. A receipt or return changes only the affected quantities.
+
+![Inventory ledger and reconciliation](docs/ledger.png)
+
+The ledger explains why inventory changed. Reconciliation compares the ledger totals with the current stock and reservations. These are rendered previews using the project's synthetic outputs.
+
+</details>
